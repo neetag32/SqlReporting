@@ -1,0 +1,6 @@
+CustomerNumber,FullName,Email,Status
+C2001,Jamie Rivera,jamie.rivera@example.test,Active
+C2002,Casey Chen,casey.chen@example.test,Active
+C2003,Robin Shah,robin.shah@example.test,Inactive
+,Missing Number,invalid@example.test,Active
+C2004,Missing Email,,Active

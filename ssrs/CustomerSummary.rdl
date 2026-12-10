@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="CustomerReportingDb">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=localhost;Initial Catalog=CustomerReportingDb</ConnectString>
+        <IntegratedSecurity>true</IntegratedSecurity>
+      </ConnectionProperties>
+      <rd:DataSourceID>7c5c8d3a-8b01-4e3f-8c5d-8bb13d3a1e91</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="CustomerSummary">
+      <Query>
+        <DataSourceName>CustomerReportingDb</DataSourceName>
+        <QueryType>StoredProcedure</QueryType>
+        <CommandText>dbo.usp_CustomerSummary</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@FromDate"><Value>=Parameters!FromDate.Value</Value></QueryParameter>
+          <QueryParameter Name="@ToDate"><Value>=Parameters!ToDate.Value</Value></QueryParameter>
+        </QueryParameters>
+      </Query>
+      <Fields>
+        <Field Name="Status"><DataField>Status</DataField></Field>
+        <Field Name="CustomerCount"><DataField>CustomerCount</DataField></Field>
+        <Field Name="FirstCreatedAt"><DataField>FirstCreatedAt</DataField></Field>
+        <Field Name="LastCreatedAt"><DataField>LastCreatedAt</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportParameters>
+    <ReportParameter Name="FromDate">
+      <DataType>DateTime</DataType>
+      <Prompt>From date</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="ToDate">
+      <DataType>DateTime</DataType>
+      <Prompt>To date</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <Body>
+    <ReportItems>
+      <Textbox Name="ReportTitle">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs><Paragraph><TextRuns><TextRun><Value>Customer Summary</Value><Style><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs>
+        <Top>0.2in</Top><Left>0.2in</Left><Height>0.35in</Height><Width>6.5in</Width>
+        <Style />
+      </Textbox>
+      <Tablix Name="CustomerSummaryTable">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn><Width>1.4in</Width></TablixColumn>
+            <TablixColumn><Width>1.2in</Width></TablixColumn>
+            <TablixColumn><Width>1.8in</Width></TablixColumn>
+            <TablixColumn><Width>1.8in</Width></TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow><Height>0.3in</Height><TablixCells>
+              <TablixCell><CellContents><Textbox Name="hStatus"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Status</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="hCount"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Customer Count</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="hFirst"><Paragraphs><Paragraph><TextRuns><TextRun><Value>First Created</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="hLast"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Last Created</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+            </TablixCells></TablixRow>
+            <TablixRow><Height>0.28in</Height><TablixCells>
+              <TablixCell><CellContents><Textbox Name="Status"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!Status.Value</Value></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="CustomerCount"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!CustomerCount.Value</Value></TextRun></TextRuns><Style /></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="FirstCreatedAt"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!FirstCreatedAt.Value</Value></TextRun></TextRuns><Style><Format>d</Format></Style></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+              <TablixCell><CellContents><Textbox Name="LastCreatedAt"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Fields!LastCreatedAt.Value</Value></TextRun></TextRuns><Style><Format>d</Format></Style></Paragraph></Paragraphs><Style /></Textbox></CellContents></TablixCell>
+            </TablixCells></TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+        <TablixRowHierarchy><TablixMembers><TablixMember /><TablixMember><Group Name="Details" /></TablixMember></TablixMembers></TablixRowHierarchy>
+        <DataSetName>CustomerSummary</DataSetName>
+        <Top>0.8in</Top><Left>0.2in</Left><Height>0.58in</Height><Width>6.2in</Width>
+        <Style />
+      </Tablix>
+    </ReportItems>
+    <Height>1.6in</Height>
+    <Style />
+  </Body>
+  <Width>7in</Width>
+  <Page><PageHeight>11in</PageHeight><PageWidth>8.5in</PageWidth><LeftMargin>0.5in</LeftMargin><RightMargin>0.5in</RightMargin><TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin></Page>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>cb4b12c2-51e2-4c1a-9fb3-a8b4a7d1b07d</rd:ReportID>
+</Report>

@@ -1,0 +1,28 @@
+trigger:
+- main
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  buildConfiguration: Release
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: sdk
+    version: 8.x
+
+- script: dotnet restore src/CustomerReporting.Api/CustomerReporting.Api.csproj
+  displayName: Restore
+
+- script: dotnet build src/CustomerReporting.Api/CustomerReporting.Api.csproj --configuration $(buildConfiguration) --no-restore
+  displayName: Build API
+
+- script: dotnet publish src/CustomerReporting.Api/CustomerReporting.Api.csproj --configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)/api
+  displayName: Publish API
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: $(Build.ArtifactStagingDirectory)
+    ArtifactName: drop
